@@ -98,6 +98,8 @@ follow the request and update this file in the same commit.
 - Facebook group rotation stamps (9 Nov 2026): D1 `fb_group_rotation` is written
   only from the committed log `functions/_lib/rotation-log.js`. Append entries,
   push, then load /rotation/apply once (idempotent; re-runs change nothing).
+  To pause or drop a group (30 Nov 2026, Steve), add it to ROTATION_STATUS in the
+  same file; the morning task only picks groups with status 'active'.
 - Maturity-text reply links (16 Nov 2026, Steve): final maturity texts carry
   acp-lending.com/m/<code>. code = touch_log id in base 36 + first 4 base-36 chars
   of SHA-256("<id>:<phone_last10>") (functions/_lib/maturity-code.js). GET /m/<code>

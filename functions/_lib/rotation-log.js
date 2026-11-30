@@ -12,3 +12,11 @@ export const ROTATION_LOG = [
     campaign: "A-100-100-sample-deal",
     note: "9 Nov 2026: Campaign A sample-deal post (100/100 tier) from Steve J Waller. PENDING admin approval." },
 ];
+
+// Group status changes (30 Nov 2026, Steve): set a group's status (e.g. "paused")
+// so the morning task stops picking it. Applied by GET /rotation/apply; only
+// rows whose status differs are changed, so re-runs change nothing.
+export const ROTATION_STATUS = [
+  { id: 124, slug: "742292466333855", identity: "page", status: "paused",
+    note: "30 Nov 2026: paused at Steve's OK - 8 posts stuck in Pending admin approval since Sep; posts here never get approved." },
+];
