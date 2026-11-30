@@ -115,7 +115,7 @@ async function pending(env) {
   let room = DAILY_CAP - (sentToday ? sentToday.n : 0);
   if (room <= 0) return json({ texts: [], note: "daily cap reached" });
   const rows = (await env.DB.prepare(`SELECT q.* FROM text_queue q JOIN text_batches b ON b.id = q.batch_id
-     WHERE q.status = 'approved' AND b.status = 'approved' AND b.batch_date >= date('now','-2 day') ORDER BY q.id LIMIT 40`).all()).results || [];
+     WHERE q.status = 'approved' AND b.status = 'approved' AND b.approved_at >= datetime('now','-7 day') ORDER BY q.id LIMIT 40`).all()).results || [];
   const out = [];
   for (const r of rows) {
     if (room <= 0) break;
