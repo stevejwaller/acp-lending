@@ -11,6 +11,9 @@ export const ROTATION_LOG = [
   { id: 19, slug: "2731757790200975", identity: "profile", date: "2026-11-09",
     campaign: "A-100-100-sample-deal",
     note: "9 Nov 2026: Campaign A sample-deal post (100/100 tier) from Steve J Waller. PENDING admin approval." },
+  { id: 65, slug: "1397599201903976", identity: "page", date: "2026-11-30",
+    campaign: "dscr-llc-houston",
+    note: "30 Nov 2026: E1 DSCR-in-an-LLC Houston post as ACP Page (moved here from paused Houston - BRRRR Investors). LIVE immediately; accidental duplicate deleted same day." },
 ];
 
 // Group status changes (30 Nov 2026, Steve): set a group's status (e.g. "paused")
