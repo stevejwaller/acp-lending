@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25",
+ "updated": "2026-12-01",
  "note": "Questions and answers shown on /ask, in this order. Each entry: q (the question) and a (the answer, plain text; a blank line starts a new paragraph). Add a new entry to publish a new answer; the page and its FAQPage data update on the next deploy.",
  "items": [
   {
@@ -56,6 +56,14 @@
    "q": "Should I finance my loan payments into the loan (an interest reserve)?",
    "a": "Yes, when cash is tight and the timeline is solid. It's called an interest reserve, and it trades liquidity now for a bigger payoff later. The advantage is no monthly payments out of pocket during the rehab, so your cash goes to the work. The lender knows payments are covered, which can help approval. The risk is that the reserve counts against the same 80% of ARV cap, so less of the loan is left for purchase and repairs. You also pay interest on the reserve itself, which raises the payoff and cuts profit. The biggest risk is that the reserve is sized for the planned hold. If the project runs long, payments come out of your pocket anyway, right when cash is tightest.",
    "video": "/videos/ask/ask-a-lender-11"
+  },
+  {
+   "q": "When a lender reviews a fix and flip, which part of the deal gets the hardest look?",
+   "a": "The after-repair value gets the hardest look, because it caps the loan. We lend the lower of 90% of your total cost (purchase plus repairs) and 75% of ARV, so a soft ARV shrinks the loan however good the rest is. Next is the rehab scope, since a budget that doesn't match the work puts the ARV at risk too. Then liquidity: you need cash for closing costs, any gap between cost and loan, and a cushion. Send recent, close, similar comps and a line-item budget, and most files move without a restructure."
+  },
+  {
+   "q": "Can I still finance a flip when most of my cash is tied up in another project?",
+   "a": "Often, yes. We size the loan at the lower of 90% of purchase plus repairs and 75% of ARV, so on a good buy you need the gap plus closing costs, not the whole price. Strong borrowers (good credit, experience, liquidity or extra collateral) can get to 100% financing, but you still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Equity in a property you already own can sometimes count as that extra collateral. Our smallest loan is $50,000."
   }
  ]
 }
