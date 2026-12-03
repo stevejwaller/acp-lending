@@ -108,6 +108,8 @@ async function sender(env, request) {
   return true;
 }
 
+// A batch marked approved without going through /texts/approve (e.g. a session that queued a batch Steve had
+// already OK'd in chat) leaves its rows at 'queued'; those count as approved once the batch is approved (3 Dec 2026).
 async function pending(env) {
   const now = centralNow();
   if (now.hour < 9 || now.hour >= 19) return json({ texts: [], note: "outside sending hours" });
@@ -115,13 +117,13 @@ async function pending(env) {
   let room = DAILY_CAP - (sentToday ? sentToday.n : 0);
   if (room <= 0) return json({ texts: [], note: "daily cap reached" });
   const rows = (await env.DB.prepare(`SELECT q.* FROM text_queue q JOIN text_batches b ON b.id = q.batch_id
-     WHERE q.status = 'approved' AND b.status = 'approved' AND b.approved_at >= datetime('now','-7 day') ORDER BY q.id LIMIT 40`).all()).results || [];
+     WHERE q.status IN ('approved','queued') AND b.status = 'approved' AND b.approved_at >= datetime('now','-7 day') ORDER BY q.id LIMIT 40`).all()).results || [];
   const out = [];
   for (const r of rows) {
     if (room <= 0) break;
     const why = await blocked(env, r.phone_last10, r.touch_id);
     if (why) { await env.DB.prepare("UPDATE text_queue SET status = 'skipped', error = ? WHERE id = ?").bind(why, r.id).run(); continue; }
-    const claim = await env.DB.prepare("UPDATE text_queue SET status = 'sending', claimed_at = datetime('now') WHERE id = ? AND status = 'approved'").bind(r.id).run();
+    const claim = await env.DB.prepare("UPDATE text_queue SET status = 'sending', claimed_at = datetime('now') WHERE id = ? AND status IN ('approved','queued')").bind(r.id).run();
     if (!claim.meta || !claim.meta.changes) continue;
     out.push({ id: r.id, phone: "+1" + r.phone_last10, body: await withLink(r.body, r.touch_id, r.phone_last10) });
     room--;
@@ -148,7 +150,7 @@ async function report(env, request, waitUntil) {
 
 // When nothing in a batch is left approved or sending, email Steve one summary.
 async function maybeSummary(env, batchId) {
-  const left = await env.DB.prepare("SELECT count(*) AS n FROM text_queue WHERE batch_id = ? AND status IN ('approved','sending')").bind(batchId).first();
+  const left = await env.DB.prepare("SELECT count(*) AS n FROM text_queue WHERE batch_id = ? AND status IN ('approved','queued','sending')").bind(batchId).first();
   if (left && left.n) return;
   const lock = await env.DB.prepare("UPDATE text_batches SET summary_sent_at = datetime('now') WHERE id = ? AND summary_sent_at IS NULL").bind(batchId).run();
   if (!lock.meta || !lock.meta.changes) return;

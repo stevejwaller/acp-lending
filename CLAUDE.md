@@ -119,6 +119,9 @@ follow the request and update this file in the same commit.
   acp-lending.com/m/<code>. Code: functions/texts/[[path]].js. The iMac reaches the API at
   acplending.pages.dev (its curl lacks the TLS 1.3 that acp-lending.com requires) — keep that
   address serving the same functions.
+  3 Dec 2026: the sender also claims rows still at 'queued' when their batch is 'approved' (a batch
+  approved in chat rather than at /texts/approve). A session queuing texts writes its touch_log rows as
+  'queued', never 'texted' — /texts/api/report flips them to 'texted' only when the iMac confirms the send.
 - Pages must work at phone width (Steve and his clients use phones).
 
 ## 6. Before you finish
