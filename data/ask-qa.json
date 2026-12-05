@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-05",
  "note": "Questions and answers shown on /ask, in this order. Each entry: q (the question) and a (the answer, plain text; a blank line starts a new paragraph). Add a new entry to publish a new answer; the page and its FAQPage data update on the next deploy.",
  "items": [
   {
@@ -64,6 +64,14 @@
   {
    "q": "Can I still finance a flip when most of my cash is tied up in another project?",
    "a": "Often, yes. We size the loan at the lower of 90% of purchase plus repairs and 75% of ARV, so on a good buy you need the gap plus closing costs, not the whole price. We can go up to 100% financing for borrowers with a strong credit score, experience, liquidity and collateral, but you still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Equity in a property you already own can sometimes count as that collateral. Our smallest loan is $50,000."
+  },
+  {
+   "q": "How do flippers keep hard money interest from eating the profit?",
+   "a": "Treat interest as a cost of the deal and price it in before you buy. Take the monthly interest on the loan, multiply it by a realistic timeline and add a couple of months, because delays cost the most. Ask any lender whether interest runs on the full loan or only on what's been drawn, since that changes the monthly number. We size fix and flip loans at the lower of 90% of cost (purchase plus repairs) and 75% of ARV, with a $50,000 minimum, and lender and third-party closing costs come on top."
+  },
+  {
+   "q": "My credit dropped during a rehab and my bridge loan is maturing. Will a partner with better credit help me refinance into a DSCR loan?",
+   "a": "Most lenders underwrite every guarantor on the loan, and many go by the lower score, so a credit partner only helps if they sign on and their score is the one that counts. An equity partner who pays the balance down lowers the leverage, which often opens more doors than a guarantor. If your current loan has an extension, using it while your credit recovers can cost less than forcing a refinance now. We look at the rent against the payment, the appraised value and the guarantors' credit together, so send the payoff, lease and appraisal and we'll tell you what fits."
   }
  ]
 }
