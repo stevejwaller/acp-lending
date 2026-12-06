@@ -1,77 +1,85 @@
 {
- "updated": "2026-12-05",
- "note": "Questions and answers shown on /ask, in this order. Each entry: q (the question) and a (the answer, plain text; a blank line starts a new paragraph). Add a new entry to publish a new answer; the page and its FAQPage data update on the next deploy.",
- "items": [
-  {
-   "q": "How fast can you close?",
-   "a": "Quotes usually come back the same day. Closing typically takes 5 to 10 business days after we receive a complete file, depending on the appraisal or valuation, title and insurance. Some programs skip a full appraisal, which saves time.",
-   "video": "/videos/ask/ask-a-lender-01"
-  },
-  {
-   "q": "What credit score do I need?",
-   "a": "Our fix-and-flip programs start at a 650 credit score. Some DSCR rental programs have no minimum score, and most price best at 680 and up. A higher score and more completed projects raise how much we can lend. We start with a soft credit pull, which does not affect your credit score.",
-   "video": "/videos/ask/ask-a-lender-02"
-  },
-  {
-   "q": "Can I get a loan on my first flip?",
-   "a": "Yes. Several of our programs take first-time flippers. Expect a lower after-repair value cap and a bit more cash at closing until you have completed flips on record. Heavy rehabs, where repairs cost more than the purchase price, usually need prior experience.",
-   "video": "/videos/ask/ask-a-lender-03"
-  },
-  {
-   "q": "How much will you lend on a fix and flip?",
-   "a": "We size most fix-and-flip loans at the lower of up to 100% of your total cost (purchase price plus repairs) and up to 80% of the after-repair value (ARV), depending on your experience, credit and liquidity. Repair funds are released in draws as the work is completed and inspected. Closing costs are paid at closing, not added to the loan.",
-   "video": "/videos/ask/ask-a-lender-04"
-  },
-  {
-   "q": "What is a DSCR loan?",
-   "a": "A DSCR loan qualifies a rental on the property's rent instead of your personal income. DSCR is the monthly rent divided by the full payment: principal, interest, taxes, insurance and HOA. Most DSCR programs want 1.0 or better, meaning the rent covers the payment. The loan can close in your LLC or your personal name.",
-   "video": "/videos/ask/ask-a-lender-05"
-  },
-  {
-   "q": "What should I send for a quote?",
-   "a": "For a fix and flip: the property address, purchase price, repair budget, after-repair value, your middle credit score and how many flips you have finished in the last three years. For a rental: the address, purchase price or value, the rent, taxes, insurance and HOA, and your middle credit score. We usually come back the same day with the loan amount and your cash to close.",
-   "video": "/videos/ask/ask-a-lender-06"
-  },
-  {
-   "q": "Do you only lend in Texas?",
-   "a": "No. We are based in the Houston area and focus on Houston, Dallas-Fort Worth, San Antonio and Austin, and our programs are available nationwide, subject to underwriting.",
-   "video": "/videos/ask/ask-a-lender-07"
-  },
-  {
-   "q": "What won't you finance?",
-   "a": "We make business-purpose loans on non-owner-occupied investment property only, so we don't lend on a home you will live in. We don't lend on manufactured or mobile homes, and our minimum loan is $50,000.",
-   "video": "/videos/ask/ask-a-lender-08"
-  },
-  {
-   "q": "What do I need to have ready when I ask for a loan?",
-   "a": "Introducing your loan request to a lender begins with credit score, liquidity, and experience for the last 24-36 months.  Most lenders generally will not spend a lot of time with prospects that will not provide that information at the beginning of the discussion.  Many borrowers make the mistake of providing inaccurate information or evading the questions or providing vague responses.  Lenders want to make loans because that’s how they make money so most of the time actual information provides the lender the opportunity to slot you into the program that you could get approved.   If you answer credit score questions with round numbers or I have a great credit score usually is a sign that you don’t.  It’s the same with answering questions regarding liquidity and experience.  The reality is that the loan request will not fund if you cannot document what you’re saying.",
-   "video": "/videos/ask/ask-a-lender-09"
-  },
-  {
-   "q": "What's the difference between Dutch and non-Dutch interest on a bridge or fix-and-flip loan?",
-   "a": "The difference is whether you pay interest on the rehab money before you draw it. With Dutch interest, interest runs on the full loan from day one, including repair funds still held back. With non-Dutch interest, interest runs only on money actually paid out, so payments start lower and rise as draws are funded.",
-   "video": "/videos/ask/ask-a-lender-10"
-  },
-  {
-   "q": "Should I finance my loan payments into the loan (an interest reserve)?",
-   "a": "Yes, when cash is tight and the timeline is solid. It's called an interest reserve, and it trades liquidity now for a bigger payoff later. The advantage is no monthly payments out of pocket during the rehab, so your cash goes to the work. The lender knows payments are covered, which can help approval. The risk is that the reserve counts against the same 80% of ARV cap, so less of the loan is left for purchase and repairs. You also pay interest on the reserve itself, which raises the payoff and cuts profit. The biggest risk is that the reserve is sized for the planned hold. If the project runs long, payments come out of your pocket anyway, right when cash is tightest.",
-   "video": "/videos/ask/ask-a-lender-11"
-  },
-  {
-   "q": "When a lender reviews a fix and flip, which part of the deal gets the hardest look?",
-   "a": "The after-repair value gets the hardest look, because it caps the loan. We lend the lower of 90% of your total cost (purchase plus repairs) and 75% of ARV, so a soft ARV shrinks the loan however good the rest is. We can go up to 100% of cost for borrowers with a strong credit score, experience, liquidity and collateral, and they still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Next is the rehab scope, since a budget that doesn't match the work puts the ARV at risk too. Then liquidity: you need cash for closing costs, any gap between cost and loan, and a cushion. Send recent, close, similar comps and a line-item budget, and most files move without a restructure."
-  },
-  {
-   "q": "Can I still finance a flip when most of my cash is tied up in another project?",
-   "a": "Often, yes. We size the loan at the lower of 90% of purchase plus repairs and 75% of ARV, so on a good buy you need the gap plus closing costs, not the whole price. We can go up to 100% financing for borrowers with a strong credit score, experience, liquidity and collateral, but you still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Equity in a property you already own can sometimes count as that collateral. Our smallest loan is $50,000."
-  },
-  {
-   "q": "How do flippers keep hard money interest from eating the profit?",
-   "a": "Treat interest as a cost of the deal and price it in before you buy. Take the monthly interest on the loan, multiply it by a realistic timeline and add a couple of months, because delays cost the most. Ask any lender whether interest runs on the full loan or only on what's been drawn, since that changes the monthly number. We size fix and flip loans at the lower of 90% of cost (purchase plus repairs) and 75% of ARV, with a $50,000 minimum, and lender and third-party closing costs come on top."
-  },
-  {
-   "q": "My credit dropped during a rehab and my bridge loan is maturing. Will a partner with better credit help me refinance into a DSCR loan?",
-   "a": "Most lenders underwrite every guarantor on the loan, and many go by the lower score, so a credit partner only helps if they sign on and their score is the one that counts. An equity partner who pays the balance down lowers the leverage, which often opens more doors than a guarantor. If your current loan has an extension, using it while your credit recovers can cost less than forcing a refinance now. We look at the rent against the payment, the appraised value and the guarantors' credit together, so send the payoff, lease and appraisal and we'll tell you what fits."
-  }
- ]
+  "updated": "2026-12-06",
+  "note": "Questions and answers shown on /ask, in this order. Each entry: q (the question) and a (the answer, plain text; a blank line starts a new paragraph). Add a new entry to publish a new answer; the page and its FAQPage data update on the next deploy.",
+  "items": [
+    {
+      "q": "How fast can you close?",
+      "a": "Quotes usually come back the same day. Closing typically takes 5 to 10 business days after we receive a complete file, depending on the appraisal or valuation, title and insurance. Some programs skip a full appraisal, which saves time.",
+      "video": "/videos/ask/ask-a-lender-01"
+    },
+    {
+      "q": "What credit score do I need?",
+      "a": "Our fix-and-flip programs start at a 650 credit score. Some DSCR rental programs have no minimum score, and most price best at 680 and up. A higher score and more completed projects raise how much we can lend. We start with a soft credit pull, which does not affect your credit score.",
+      "video": "/videos/ask/ask-a-lender-02"
+    },
+    {
+      "q": "Can I get a loan on my first flip?",
+      "a": "Yes. Several of our programs take first-time flippers. Expect a lower after-repair value cap and a bit more cash at closing until you have completed flips on record. Heavy rehabs, where repairs cost more than the purchase price, usually need prior experience.",
+      "video": "/videos/ask/ask-a-lender-03"
+    },
+    {
+      "q": "How much will you lend on a fix and flip?",
+      "a": "We size most fix-and-flip loans at the lower of up to 100% of your total cost (purchase price plus repairs) and up to 80% of the after-repair value (ARV), depending on your experience, credit and liquidity. Repair funds are released in draws as the work is completed and inspected. Closing costs are paid at closing, not added to the loan.",
+      "video": "/videos/ask/ask-a-lender-04"
+    },
+    {
+      "q": "What is a DSCR loan?",
+      "a": "A DSCR loan qualifies a rental on the property's rent instead of your personal income. DSCR is the monthly rent divided by the full payment: principal, interest, taxes, insurance and HOA. Most DSCR programs want 1.0 or better, meaning the rent covers the payment. The loan can close in your LLC or your personal name.",
+      "video": "/videos/ask/ask-a-lender-05"
+    },
+    {
+      "q": "What should I send for a quote?",
+      "a": "For a fix and flip: the property address, purchase price, repair budget, after-repair value, your middle credit score and how many flips you have finished in the last three years. For a rental: the address, purchase price or value, the rent, taxes, insurance and HOA, and your middle credit score. We usually come back the same day with the loan amount and your cash to close.",
+      "video": "/videos/ask/ask-a-lender-06"
+    },
+    {
+      "q": "Do you only lend in Texas?",
+      "a": "No. We are based in the Houston area and focus on Houston, Dallas-Fort Worth, San Antonio and Austin, and our programs are available nationwide, subject to underwriting.",
+      "video": "/videos/ask/ask-a-lender-07"
+    },
+    {
+      "q": "What won't you finance?",
+      "a": "We make business-purpose loans on non-owner-occupied investment property only, so we don't lend on a home you will live in. We don't lend on manufactured or mobile homes, and our minimum loan is $50,000.",
+      "video": "/videos/ask/ask-a-lender-08"
+    },
+    {
+      "q": "What do I need to have ready when I ask for a loan?",
+      "a": "Introducing your loan request to a lender begins with credit score, liquidity, and experience for the last 24-36 months.  Most lenders generally will not spend a lot of time with prospects that will not provide that information at the beginning of the discussion.  Many borrowers make the mistake of providing inaccurate information or evading the questions or providing vague responses.  Lenders want to make loans because that’s how they make money so most of the time actual information provides the lender the opportunity to slot you into the program that you could get approved.   If you answer credit score questions with round numbers or I have a great credit score usually is a sign that you don’t.  It’s the same with answering questions regarding liquidity and experience.  The reality is that the loan request will not fund if you cannot document what you’re saying.",
+      "video": "/videos/ask/ask-a-lender-09"
+    },
+    {
+      "q": "What's the difference between Dutch and non-Dutch interest on a bridge or fix-and-flip loan?",
+      "a": "The difference is whether you pay interest on the rehab money before you draw it. With Dutch interest, interest runs on the full loan from day one, including repair funds still held back. With non-Dutch interest, interest runs only on money actually paid out, so payments start lower and rise as draws are funded.",
+      "video": "/videos/ask/ask-a-lender-10"
+    },
+    {
+      "q": "Should I finance my loan payments into the loan (an interest reserve)?",
+      "a": "Yes, when cash is tight and the timeline is solid. It's called an interest reserve, and it trades liquidity now for a bigger payoff later. The advantage is no monthly payments out of pocket during the rehab, so your cash goes to the work. The lender knows payments are covered, which can help approval. The risk is that the reserve counts against the same 80% of ARV cap, so less of the loan is left for purchase and repairs. You also pay interest on the reserve itself, which raises the payoff and cuts profit. The biggest risk is that the reserve is sized for the planned hold. If the project runs long, payments come out of your pocket anyway, right when cash is tightest.",
+      "video": "/videos/ask/ask-a-lender-11"
+    },
+    {
+      "q": "When a lender reviews a fix and flip, which part of the deal gets the hardest look?",
+      "a": "The after-repair value gets the hardest look, because it caps the loan. We lend the lower of 90% of your total cost (purchase plus repairs) and 75% of ARV, so a soft ARV shrinks the loan however good the rest is. We can go up to 100% of cost for borrowers with a strong credit score, experience, liquidity and collateral, and they still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Next is the rehab scope, since a budget that doesn't match the work puts the ARV at risk too. Then liquidity: you need cash for closing costs, any gap between cost and loan, and a cushion. Send recent, close, similar comps and a line-item budget, and most files move without a restructure."
+    },
+    {
+      "q": "Can I still finance a flip when most of my cash is tied up in another project?",
+      "a": "Often, yes. We size the loan at the lower of 90% of purchase plus repairs and 75% of ARV, so on a good buy you need the gap plus closing costs, not the whole price. We can go up to 100% financing for borrowers with a strong credit score, experience, liquidity and collateral, but you still bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Equity in a property you already own can sometimes count as that collateral. Our smallest loan is $50,000."
+    },
+    {
+      "q": "How do flippers keep hard money interest from eating the profit?",
+      "a": "Treat interest as a cost of the deal and price it in before you buy. Take the monthly interest on the loan, multiply it by a realistic timeline and add a couple of months, because delays cost the most. Ask any lender whether interest runs on the full loan or only on what's been drawn, since that changes the monthly number. We size fix and flip loans at the lower of 90% of cost (purchase plus repairs) and 75% of ARV, with a $50,000 minimum, and lender and third-party closing costs come on top."
+    },
+    {
+      "q": "My credit dropped during a rehab and my bridge loan is maturing. Will a partner with better credit help me refinance into a DSCR loan?",
+      "a": "Most lenders underwrite every guarantor on the loan, and many go by the lower score, so a credit partner only helps if they sign on and their score is the one that counts. An equity partner who pays the balance down lowers the leverage, which often opens more doors than a guarantor. If your current loan has an extension, using it while your credit recovers can cost less than forcing a refinance now. We look at the rent against the payment, the appraised value and the guarantors' credit together, so send the payoff, lease and appraisal and we'll tell you what fits."
+    },
+    {
+      "q": "Should I go to a direct lender or use a broker for a rental loan, and what surprises come up before closing?",
+      "a": "A direct lender underwrites and funds the loan itself, so the person quoting you is the one closing it, and the terms move only if your file changes. If you use anyone else, ask who actually funds the loan and what fees sit on top. The late surprises on rental loans are usually an appraisal or rent schedule that comes in low and drops the DSCR, insurance or taxes above the estimate, and a rate lock running out during delays. Ask for a written estimate showing every lender and third-party cost and how long the rate is held. We lend directly on DSCR rentals, so send the price, rent, taxes and insurance and we'll tell you where you land."
+    },
+    {
+      "q": "Can an experienced flipper get 100% of cost on a rural flip?",
+      "a": "Yes, 100% financing is possible for a strong borrower: credit, experience, liquidity and collateral all count, and a documented track record helps most. Our standard sizing is the lower of 90% of cost (purchase plus repairs) and 75% of ARV, and on rural deals the ARV side usually limits the loan, because thin comps make appraisals cautious. Even at 100%, you bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Our minimum loan is $50,000."
+    }
+  ]
 }
