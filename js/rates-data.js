@@ -17,10 +17,10 @@ window.ACP_RATES = {
       note: 'No appraisal on most files. Draws in about 48 hours.' },
     { id: 'B4', minFico: 650, minFlips: 0, purchase: 100, rehab: 100, ltc: null, maxLoan: 1250000,
       arvFn: function (fico, flips) { return fico >= 700 && flips >= 3 ? 75 : fico >= 700 ? 70 : 65; },
-      rate: 10, points: 2, fees: null, term: '9 months plus a 3-month extension',
+      rate: 9.99, points: 1.5, fees: null, term: '9 months plus a 3-month extension',
       note: 'Closing costs are not financed. Liquidity: the greater of $15,000 or 25% of rehab plus closing costs. No rural properties.' },
     { id: 'B5', minFico: 0, minFlips: 0, purchase: 100, rehab: 100, ltc: 92.5, arv: 80, maxLoan: 3000000,
-      rate: null, points: 2, feeMin: 2000, fees: 1395, term: '12 to 24 months, interest-only',
+      rate: null, points: 1, feeMin: 2000, fees: 1395, term: '12 to 24 months, interest-only',
       note: 'Leverage tiers by completed deal count.' }
   ],
   dscr: [

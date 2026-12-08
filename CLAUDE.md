@@ -67,8 +67,8 @@ follow the request and update this file in the same commit.
   to D1 double_close_requests. No lender name on the page.
 - Houston Hard Money Loans (/houston-hard-money-loans) — local SEO page added 8 Dec 2026 at Steve's
   request; not in the header menu, linked from the homepage and the Texas pages. Steve's headline
-  fix-and-flip/bridge terms (8 Dec 2026): from 10%, 2 points, closing about one week after a complete
-  file — used on the homepage, Houston, Texas fix-and-flip, Texas bridge and Fix-and-Flip pages.
+  fix-and-flip/bridge terms (8 Dec 2026, revised same day): from 9.99% with 1% to 3% in points,
+  advances up to 100%, closing about one week after a complete file — used on the homepage, Houston, Texas fix-and-flip, Texas bridge and Fix-and-Flip pages.
   Customer-facing copy speaks as the lender: no "institutional capital partners" wording (kept only in
   the privacy policy and the credit-authorization checkbox, which are legal disclosures).
 - Request for Information submissions: the details email Steve only. The
