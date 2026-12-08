@@ -59,6 +59,12 @@ follow the request and update this file in the same commit.
   26 Nov 2026 at Steve's request; not in the header menu. Requests post to
   functions/commercial-bridge/submit.js, which emails Steve (reply-to = borrower) and
   logs to D1 commercial_bridge_requests. No lender name or program code on the page.
+- Double-Close Funding (/double-close-funding) — transactional funding landing page for
+  Texas wholesalers, added 8 Dec 2026 at Steve's request; not in the header menu. Fee line:
+  2.5% of the amount funded, $2,500 minimum, plus a $595 document fee; 48 hours from a complete
+  file; max $1,000,000; no series LLCs. Intake asks for the deal numbers only (docs later) and
+  posts to functions/double-close/submit.js, which emails Steve (reply-to = wholesaler) and logs
+  to D1 double_close_requests. No lender name on the page.
 - Request for Information submissions: the details email Steve only. The
   borrower gets only a short receipt with no figures (Steve, 4 Nov 2026).
 
