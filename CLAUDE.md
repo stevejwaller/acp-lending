@@ -122,6 +122,9 @@ follow the request and update this file in the same commit.
   3 Dec 2026: the sender also claims rows still at 'queued' when their batch is 'approved' (a batch
   approved in chat rather than at /texts/approve). A session queuing texts writes its touch_log rows as
   'queued', never 'texted' — /texts/api/report flips them to 'texted' only when the iMac confirms the send.
+- Case Studies (8 Dec 2026, Steve): /case-studies lists its hand-kept items plus every
+  published Investor Brief post titled "Case Study..." (D1 brief_posts), merged newest first by
+  js/case-studies.js from functions/case-studies/feed.js. New case studies need no page edit.
 - Pages must work at phone width (Steve and his clients use phones).
 
 ## 6. Before you finish
