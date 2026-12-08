@@ -10,7 +10,7 @@
   var SAMPLE_D = { v: 300000 };
 
   function estRate(type, fico) {
-    if (type === 'bridge') return fico >= 720 ? '9.5% to 10.5%' : fico >= 680 ? '10.5% to 11.5%' : fico >= 640 ? '11% to 12%' : '11.5% to 12.5%';
+    if (type === 'bridge') return fico >= 720 ? '10% to 10.5%' : fico >= 680 ? '10.5% to 11.5%' : fico >= 640 ? '11% to 12%' : '11.5% to 12.5%';
     return fico >= 740 ? '6.25% to 7%' : fico >= 720 ? '6.5% to 7.25%' : fico >= 680 ? '7% to 7.75%' : fico >= 640 ? '7.75% to 8.75%' : fico >= 600 ? '8.75% to 9.75%' : '9.5% to 10.5%';
   }
   function lenderFees(p, loan) {
