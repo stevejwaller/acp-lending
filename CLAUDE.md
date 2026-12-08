@@ -65,6 +65,12 @@ follow the request and update this file in the same commit.
   file; max $1,000,000; no series LLCs. Intake asks for the deal numbers only (docs later) and
   posts to functions/double-close/submit.js, which emails Steve (reply-to = wholesaler) and logs
   to D1 double_close_requests. No lender name on the page.
+- Houston Hard Money Loans (/houston-hard-money-loans) — local SEO page added 8 Dec 2026 at Steve's
+  request; not in the header menu, linked from the homepage and the Texas pages. Steve's headline
+  fix-and-flip/bridge terms (8 Dec 2026): from 10%, 2 points, closing about one week after a complete
+  file — used on the homepage, Houston, Texas fix-and-flip, Texas bridge and Fix-and-Flip pages.
+  Customer-facing copy speaks as the lender: no "institutional capital partners" wording (kept only in
+  the privacy policy and the credit-authorization checkbox, which are legal disclosures).
 - Request for Information submissions: the details email Steve only. The
   borrower gets only a short receipt with no figures (Steve, 4 Nov 2026).
 
