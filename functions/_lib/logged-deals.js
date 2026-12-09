@@ -550,6 +550,36 @@ export const LOGGED_DEALS = [
       "Next: get an as-is value (BOV or appraisal); expect the loan to size to payoff only or less, with rehab funded by the sponsor or a holdback.",
     signature: "",
   },
+  {
+    source: "Worked deal",
+    id: "L20",
+    created_at: "2026-11-26 11:21:00",
+    status: "Active",
+    borrower: "Pending",
+    email: "Pending",
+    phone: "Pending",
+    entity: "Pending",
+    property: "4649 South Dr W, Fort Worth, TX 76132",
+    property_type: "Single-family",
+    product: "DSCR or other long-term rate and term refinance (no cash out)",
+    owned: "Yes",
+    financing: "219700",
+    purchase: "Pending",
+    repairs: "Pending",
+    arv: "Pending",
+    credit: "778",
+    liquidity: "Pending",
+    closing: "Pending",
+    exit_strategy: "Long-term hold (rental)",
+    summary:
+      "Inbound from a Facebook investor group 26 Nov 2026. Borrower bought in Sep 2025 to flip, now keeping as a rental; wants to pay off a $219,700 private-money loan with a 30-year loan, $0 to close and a lower payment. " +
+      "As reported by the borrower (not verified): 778 FICO; one other rental held since 2024; possible tenant at up to $2,200/mo (ACP market rent est. ~$1,900); value $265K-$278K; appraisal $248,000 (9 Dec), appeal toward $265,000. " +
+      "House listed for sale at $239,000 - list price caps the lendable value; payoff = ~92% of $239K. " +
+      "30 Nov: a DSCR lender termed $191,200 (80% of $239K), ~$32,160 cash to close, and will not lend if listed in the last 30 days. 1 Dec: another DSCR lender said nothing works without the borrower bringing cash. " +
+      "9 Dec: scenario re-sent to seven DSCR lenders (all figures flagged unverified) asking for creative structures (higher advance, second lien, bridge to long-term). Borrower asked about other collateral, free-and-clear property for a HELOC, listing status, appraisal and lease. " +
+      "Next: lender answers; borrower answers.",
+    signature: "",
+  },
 ];
 
 // Lender-response notes for deals that live as D1 form rows (keyed "<source>-<id>").
