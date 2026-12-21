@@ -2,6 +2,7 @@
 //   GET  /texts/approve?b=<batch>&k=<key>  -> review page: every queued text, untick any to strike, one Approve button
 //   POST /texts/approve                    -> marks the ticked texts approved, the rest struck
 //   GET  /texts/api/pending                -> (Mac sender, Bearer token) claims approved texts that are due
+//   (each check-in also emails Steve the approve link for a new queued batch, from the site mailer)
 //   POST /texts/api/report                 -> (Mac sender) {id, ok, error}; logs touch_log, emails Steve when a batch finishes
 // Safety: re-checks do-not-contact / stop / replied in touch_log at send time, the 2-text cap, a daily cap,
 // and only hands texts out 9:00am-7:00pm Central. A claimed text is never handed out twice.
@@ -20,7 +21,10 @@ const DDL = [
 ];
 const SEC = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" };
 
-async function setup(env) { for (const s of DDL) await env.DB.prepare(s).run(); }
+async function setup(env) {
+  for (const s of DDL) await env.DB.prepare(s).run();
+  try { await env.DB.prepare("ALTER TABLE text_batches ADD COLUMN link_sent_at TEXT").run(); } catch (e) { /* already there */ }
+}
 async function sha256(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -110,7 +114,30 @@ async function sender(env, request) {
 
 // A batch marked approved without going through /texts/approve (e.g. a session that queued a batch Steve had
 // already OK'd in chat) leaves its rows at 'queued'; those count as approved once the batch is approved (3 Dec 2026).
+// The approve link goes to Steve from the site's own mailer, not Gmail (21 Dec 2026, Steve: "get rid of the google
+// redirect"). The Gmail connector rewrites every link into an unsigned google.com/url link, which shows Gmail's
+// Redirect Notice; site mail is sent as-is. Runs on each iMac check-in; each batch is emailed once.
+async function sendApproveLinks(env) {
+  const rows = (await env.DB.prepare("SELECT * FROM text_batches WHERE status = 'queued' AND link_sent_at IS NULL AND created_at >= datetime('now','-2 day')").all()).results || [];
+  for (const b of rows) {
+    const lock = await env.DB.prepare("UPDATE text_batches SET link_sent_at = datetime('now') WHERE id = ? AND link_sent_at IS NULL").bind(b.id).run();
+    if (!lock.meta || !lock.meta.changes) continue;
+    const q = (await env.DB.prepare("SELECT borrower FROM text_queue WHERE batch_id = ? ORDER BY id").bind(b.id).all()).results || [];
+    if (!q.length) continue;
+    const url = `https://acp-lending.com/texts/approve?b=${b.id}&k=${b.approve_key}`;
+    const names = q.map(r => r.borrower || "").filter(Boolean).join(", ");
+    const r = await sendMail(env, {
+      to: STEVE,
+      subject: `Approve today's texts (${q.length}) - ${b.batch_date}`,
+      text: `Approve today's texts:\n${url}\n\n${q.length} text${q.length === 1 ? "" : "s"}: ${names}\n\nOpen it, untick anyone you don't want texted, tap Approve.`,
+      html: `<p style="font-family:Arial,sans-serif;font-size:16px"><b>APPROVE TODAY'S TEXTS:</b><br><a href="${esc(url)}" style="color:#0b3d6e;text-decoration:underline;font-weight:bold">${esc(url)}</a></p><p style="font-family:Arial,sans-serif;font-size:15px">${q.length} text${q.length === 1 ? "" : "s"}: ${esc(names)}</p><p style="font-family:Arial,sans-serif;font-size:15px">Open it, untick anyone you don't want texted, tap Approve.</p>`,
+    });
+    if (!r || !r.ok) await env.DB.prepare("UPDATE text_batches SET link_sent_at = NULL WHERE id = ?").bind(b.id).run();
+  }
+}
+
 async function pending(env) {
+  try { await sendApproveLinks(env); } catch (e) { /* never block sending */ }
   const now = centralNow();
   if (now.hour < 9 || now.hour >= 19) return json({ texts: [], note: "outside sending hours" });
   const sentToday = await env.DB.prepare("SELECT count(*) AS n FROM text_queue WHERE status = 'sent' AND date(sent_at, '-6 hours') = ?").bind(now.date).first();
