@@ -260,13 +260,14 @@ function render(){
   sized=live.filter(function(d){return d.loan_request}),fees=live.filter(function(d){return d.fee_est!=null}),ff=funded.filter(function(d){return d.fee_est!=null}),T=todo(live),R=D.reach||{};
  document.getElementById('asof').textContent=new Date(t(D.today)).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
  var h='<div class="nums">'+
-  '<div><b>'+test+' of 3</b><span>loans funded toward your Jan 15 goal'+(left>=0?', '+pl(left,'day')+' left':'')+'</span></div>'+
+  '<div><b>'+pl(funded.length,'loan')+' funded</b><span>'+test+' of 3 in your 90-day test'+(left>=0?', '+pl(left,'day')+' left':'')+'</span></div>'+
   '<div><b>'+usd(sum(funded,'fee_est'))+'</b><span>ACP fees on funded loans ('+ff.length+' of '+funded.length+' on file)</span></div>'+
   '<div><b>'+big(sum(live,'loan_request'))+'</b><span>live loans, '+sized.length+' of '+live.length+' sized</span></div>'+
   '<div><b>'+usd(sum(live,'fee_est'))+'</b><span>ACP fees if '+pl(fees.length,'live deal')+' all close</span></div></div>';
+ h+='<h2>Funded</h2>'+(funded.length?funded.sort(function(a,b){return (b.closed_date||'')<(a.closed_date||'')?-1:1}).map(deal).join(''):'<p>No funded loans yet.</p>');
  h+='<h2>Do next</h2>'+(T.length?'<ul class="todo"><li>'+T.join('</li><li>')+'</li></ul>':'<p>Nothing due, stalled or waiting on you.</p>');
  h+='<div class="row"><h2>Deals</h2><button class="alt" id="add">Add a deal</button></div><div id="new"></div><p class="mut" style="margin:0">Tap a deal to change its stage, next step or date.</p>'+
-  LIVE.map(function(s){return group(s)}).join('')+group('Confirm','No recent activity: keep or close')+group('Funded')+
+  LIVE.map(function(s){return group(s)}).join('')+group('Confirm','No recent activity: keep or close')+
   (by('Closed out').length?'<details style="margin-top:18px"><summary style="cursor:pointer;padding:10px 0">Closed out ('+by('Closed out').length+')</summary>'+by('Closed out').map(deal).join('')+'</details>':'');
  h+='<h2>How each part of the business is doing</h2>'+(D.findings||[]).map(function(f){var s=f.done?'Fixed':f.status;
   return '<div class="fd"><span class="st '+esc(s)+'">'+esc(s)+'</span><div class="tx"><b>'+esc(f.area)+'</b><p>'+esc(f.finding)+'</p>'+(f.fix?'<p><b>'+(f.status==='Working'?'Next':'Fix')+':</b> '+esc(f.fix)+'</p>':'')+'<p class="mut">Reviewed '+nice(f.as_of)+'</p></div>'+
