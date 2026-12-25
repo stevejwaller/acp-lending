@@ -5,11 +5,11 @@
 //   /dashboard/api/...  -> JSON (setup, login, logout, data, deal, finding)
 // This repo is public, so no password hash, deal or borrower detail is kept here.
 // Everything shown comes from D1: deal_pipeline, dash_findings, touch_log, campaign_sends and the form tables.
-// Sign-in: its own password, stored in D1 dash_auth as a salted PBKDF2 hash. The first visit sets it and
-// asks for the /deals password once as proof. Sessions are random tokens (dash_sessions), 60 days.
-// Forgotten password: delete the row in dash_auth, then load /dashboard to set a new one.
+// Sign-in: its own password, stored in D1 dash_auth as a salted PBKDF2 hash. Setting or resetting it takes a
+// one-time link (30 minutes, dash_reset) emailed only to Steve. Sessions are random tokens (dash_sessions), 60 days.
 
-const DEALS_PASS_HASH = "b029eed3f2094d8bdc6d1ae9b9c6fa2d4a840084fdcc649533c9bc5a34882bc3"; // same check as /deals, used once at setup
+import { sendMail, STEVE } from "../_lib/mailer.js";
+
 const COOKIE = "acp_dash";
 const DAYS = 60, MAX_FAILS = 8, MIN_LEN = 12;
 const STAGES = ["New inquiry", "Shopping terms", "Terms out", "Underwriting", "Closing", "Funded", "Confirm", "Closed out"];
@@ -57,16 +57,26 @@ export async function onRequest({ request: req, env, params }) {
     return send(loginHtml(!(await db.prepare("SELECT 1 FROM dash_auth WHERE id = 1").first())), "text/html");
   }
   if (path === "login.js") return send(LOGIN_JS, "text/javascript");
+  if (path === "api/link" && post) {
+    const n = (await db.prepare("SELECT COUNT(*) n FROM dash_reset WHERE created_at > datetime('now','-60 minutes')").first()).n;
+    if (n >= 3) return json({ ok: false, error: "Three links were sent in the last hour. Use the newest one, or wait an hour." }, 429);
+    const t = rand(32), h = await sha256(t);
+    await db.prepare("INSERT INTO dash_reset (token_hash) VALUES (?)").bind(h).run();
+    const r = await sendMail(env, { to: STEVE, subject: "Set your ACP dashboard password",
+      text: `Open this link to set your dashboard password:\nhttps://acp-lending.com/dashboard#k=${t}\n\nIt works once, for 30 minutes. If you didn't ask for it, ignore this email. Your password stays the same.` });
+    if (!r || !r.ok) { await db.prepare("DELETE FROM dash_reset WHERE token_hash = ?").bind(h).run(); return json({ ok: false, error: "The email could not be sent. Try again in a minute." }, 502); }
+    return json({ ok: true });
+  }
   if (path === "api/setup" && post) {
-    if (await locked(db)) return json({ ok: false, error: "Too many tries. Wait 15 minutes." }, 429);
-    if (await db.prepare("SELECT 1 FROM dash_auth WHERE id = 1").first()) return json({ ok: false, error: "Password already set. Reload to sign in." }, 409);
-    const b = await body(req), pw = String(b.password || "");
-    if (!same(await sha256(await sha256("acp-prospects:" + String(b.current || ""))), DEALS_PASS_HASH)) return fail(db, "That is not your Deals page password.");
+    const b = await body(req), pw = String(b.password || ""), h = await sha256(String(b.token || ""));
     if (pw.length < MIN_LEN) return json({ ok: false, error: `Use at least ${MIN_LEN} characters.` }, 400);
-    if (pw === b.current) return json({ ok: false, error: "Choose a password different from the Deals page." }, 400);
+    const u = await db.prepare("UPDATE dash_reset SET used = 1 WHERE token_hash = ? AND used = 0 AND created_at > datetime('now','-30 minutes')").bind(h).run();
+    if (!(u.meta && u.meta.changes)) return json({ ok: false, error: "This link has expired or was already used. Reload the page and ask for a new one." }, 401);
     const salt = rand(16);
-    const r = await db.prepare("INSERT OR IGNORE INTO dash_auth (id, salt, hash) VALUES (1, ?, ?)").bind(salt, await pbkdf2(pw, salt)).run();
-    if (!(r.meta && r.meta.changes)) return json({ ok: false, error: "Password already set. Reload to sign in." }, 409);
+    await db.batch([
+      db.prepare("INSERT INTO dash_auth (id, salt, hash) VALUES (1, ?1, ?2) ON CONFLICT(id) DO UPDATE SET salt=?1, hash=?2, created_at=datetime('now')").bind(salt, await pbkdf2(pw, salt)),
+      db.prepare("DELETE FROM dash_sessions"), db.prepare("UPDATE dash_reset SET used = 1"),
+    ]);
     return startSession(db);
   }
   if (path === "api/login" && post) {
@@ -170,13 +180,14 @@ input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;bo
 </style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">ACP Lending</a></div></header>`;
 
 function loginHtml(setup) {
-  return HEAD + `<main class="lg"><h1>Dashboard</h1>` + (setup
-    ? `<p>Set a password for this page. Enter your Deals page password once to prove it's you, then choose a new one of at least ${MIN_LEN} characters.</p>
-<form id="f" data-act="setup"><label>Deals page password<input name="current" type="password" autocomplete="off" required></label>
-<label>New dashboard password<input name="password" type="password" autocomplete="new-password" minlength="${MIN_LEN}" required></label>
-<button type="submit">Set password</button><p class="err" id="e" role="alert"></p></form>`
-    : `<form id="f" data-act="login"><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<button type="submit">Sign in</button><p class="err" id="e" role="alert"></p></form>`) + `</main><script src="/dashboard/login.js"></script></body></html>`;
+  return HEAD + `<main class="lg"><h1>Dashboard</h1>
+<form id="f" data-act="login"${setup ? " hidden" : ""}><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Sign in</button></form>
+<form id="s" data-act="setup" hidden><p>Choose a password of at least ${MIN_LEN} characters.</p><label>New password<input name="password" type="password" autocomplete="new-password" minlength="${MIN_LEN}" required></label>
+<button type="submit">Set password</button></form>
+<div id="l" style="margin-top:${setup ? 0 : 28}px"><p>${setup ? "No password is set yet." : "Forgot your password?"} Get a private link in your steve@acp-lending.com inbox to set one.</p>
+<button class="${setup ? "" : "alt"}" id="link">Email me a link</button></div>
+<p class="err" id="e" role="alert"></p><p id="ok" role="status"></p></main><script src="/dashboard/login.js"></script></body></html>`;
 }
 function pageHtml() {
   return HEAD + `<main class="w"><div class="row"><div><h1>ACP dashboard</h1><div class="mut" id="asof">Loading</div></div>
@@ -184,10 +195,14 @@ function pageHtml() {
 <div id="app"></div></main><script src="/dashboard/app.js"></script></body></html>`;
 }
 
-const LOGIN_JS = String.raw`document.getElementById('f').addEventListener('submit',async function(e){e.preventDefault();
-var f=e.target,b={},m=document.getElementById('e');new FormData(f).forEach(function(v,k){b[k]=v});m.textContent='';
-try{var r=await fetch('/dashboard/api/'+f.getAttribute('data-act'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-var j=await r.json();if(j.ok)location.reload();else m.textContent=j.error||'Could not sign in';}catch(x){m.textContent='No connection. Try again.'}});`;
+const LOGIN_JS = String.raw`(function(){
+var $=function(i){return document.getElementById(i)},k=(location.hash.match(/^#k=([a-f0-9]{64})$/)||[])[1];
+if(k){$('f').hidden=true;$('l').hidden=true;$('s').hidden=false}
+window.addEventListener('hashchange',function(){location.reload()});
+function go(act,b){$('e').textContent='';return fetch('/dashboard/api/'+act,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)$('e').textContent=j.error||'That did not work. Try again.';return j.ok}).catch(function(){$('e').textContent='No connection. Try again.'})}
+[$('f'),$('s')].forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();go(f.getAttribute('data-act'),{password:f.elements.password.value,token:k}).then(function(ok){if(ok){history.replaceState(null,'','/dashboard');location.reload()}})})});
+$('link').addEventListener('click',function(){var b=this;b.disabled=true;go('link',{}).then(function(ok){b.disabled=false;if(ok){b.hidden=true;$('ok').textContent='Sent. Open the email called "Set your ACP dashboard password" and tap the link within 30 minutes.'}})});
+})();`;
 
 const APP_JS = String.raw`(function(){
 var D,open={},app=document.getElementById('app');
