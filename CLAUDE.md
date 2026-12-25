@@ -137,6 +137,11 @@ follow the request and update this file in the same commit.
 - Case Studies (8 Dec 2026, Steve): /case-studies lists its hand-kept items plus every
   published Investor Brief post titled "Case Study..." (D1 brief_posts), merged newest first by
   js/case-studies.js from functions/case-studies/feed.js. New case studies need no page edit.
+- Private dashboard (25 Dec 2026, Steve): /dashboard, functions/dashboard/[[path]].js. Not linked or
+  indexed. It has its own password (salted hash in D1 dash_auth, set on the first visit), not the
+  /deals one. Deals come from D1 deal_pipeline (stage, next_step, due_date, waiting_on, loan_request,
+  fee_est, closed_date, last_activity) and the review notes from dash_findings; the outreach and website
+  numbers are counted live. deal_pipeline is the one deal list: update it there, never in this repo.
 - Pages must work at phone width (Steve and his clients use phones).
 
 ## 6. Before you finish
