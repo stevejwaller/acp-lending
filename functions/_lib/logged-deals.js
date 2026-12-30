@@ -580,6 +580,34 @@ export const LOGGED_DEALS = [
       "Next: lender answers; borrower answers.",
     signature: "",
   },
+  {
+    source: "Broker referral",
+    id: "L21",
+    created_at: "2026-12-29 18:51:00",
+    status: "Active",
+    borrower: "Pending",
+    email: "Pending",
+    phone: "Pending",
+    entity: "Pending",
+    property: "5051 Bravo Rd, Midlothian, TX 76065",
+    property_type: "Single-family (new construction)",
+    product: "Ground-up construction",
+    owned: "No",
+    financing: "Pending",
+    purchase: "125000",
+    repairs: "500000",
+    arv: "850000",
+    credit: "On private record",
+    liquidity: "On private record",
+    closing: "Pending",
+    exit_strategy: "Pending",
+    summary:
+      "Ground-up single-family build sent by an outside broker 29 Dec 2026. Lot $125,000, construction $500,000 (the repairs figure), total cost $625,000, estimated completed value $850,000 (broker's figure, not comped). " +
+      "First-time builder with a signed general contractor; not owner-occupied. " +
+      "30 Dec: sample quote with two options, fee agreement and borrower/guarantor acknowledgment sent to the broker. " +
+      "Next: signed agreements, borrower information, contractor's completion guarantee.",
+    signature: "",
+  },
 ];
 
 // Lender-response notes for deals that live as D1 form rows (keyed "<source>-<id>").
