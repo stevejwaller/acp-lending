@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-30",
   "note": "Questions and answers shown on /ask, in this order. Each entry: q (the question) and a (the answer, plain text; a blank line starts a new paragraph). Add a new entry to publish a new answer; the page and its FAQPage data update on the next deploy.",
   "items": [
     {
@@ -80,6 +80,10 @@
     {
       "q": "Can an experienced flipper get 100% of cost on a rural flip?",
       "a": "Yes, 100% financing is possible for a strong borrower: credit, experience, liquidity and collateral all count, and a documented track record helps most. Our standard sizing is the lower of 90% of cost (purchase plus repairs) and 75% of ARV, and on rural deals the ARV side usually limits the loan, because thin comps make appraisals cautious. Even at 100%, you bring the lender costs (origination, processing, closing) and third-party costs (title, insurance, legal, appraisal) to closing. Our minimum loan is $50,000."
+    },
+    {
+      "q": "My loan was approved, but my credit score dropped before closing. What happens now?",
+      "a": "An approval isn't final until the loan closes. We may check your credit again before closing, especially if closing is delayed and your credit report gets old. A small dip that keeps you in the same credit range often changes nothing. A bigger drop can lower how much we lend, raise your rate, or mean more cash to close. If your score falls below the program's minimum, that approval may not hold, and we'd look at whether another program fits.\n\nThe reason matters as much as the number. A higher card balance is easier to explain and fix than a missed payment or a new loan. Tell us as soon as you know, because there are more options two weeks before closing than two days before.\n\nUntil you close, pay everything on time, keep card balances low, and don't open new credit or co-sign for anyone. If your score is already close to a cutoff, plan for extra cash at closing."
     }
   ]
 }
